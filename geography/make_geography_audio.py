@@ -38,15 +38,30 @@ def speak(text):
     ok = len(starts) == len(text.split(" ")) and None not in starts
     return np.concatenate(chunks), starts if ok else None
 
+def cut_point(audio, at):
+    """Cut in the silence before the word, using the timing only as a guide."""
+    size = RATE // 100                                    # 10 ms frames
+    frames = len(audio) // size
+    loud = np.sqrt((np.asarray(audio[:frames * size], dtype=float).reshape(frames, size) ** 2).mean(1))
+    quiet = loud < max(0.01, 0.04 * loud.max())
+    guide, runs, i = at // size, [], 0
+    while i < frames:
+        if quiet[i]:
+            j = i
+            while j < frames and quiet[j]: j += 1
+            if j - i >= 5 and i <= guide + 10 and j >= guide - 40: runs.append((i, j))
+            i = j
+        else: i += 1
+    if not runs: return max(0, (guide - 8) * size)         # no gap found: start a little early
+    start, end = runs[-1]
+    return max(start, end - 4) * size                       # leave 40 ms of silence before the word
+
+
 def speak_word(word):
     """Say the word at the end of a phrase so its ending sounds natural, then cut it out."""
     audio, times = speak(f"The word is, {word}.")
     if times:
-        # cut at the quietest moment just before the word starts
-        at, step = int(times[-1] * RATE), RATE // 100
-        spots = range(max(0, at - 15 * step), min(len(audio) - step, at + 3 * step), step)
-        cut = min(spots, key=lambda i: np.abs(audio[i:i + step]).mean(), default=at)
-        audio = audio[cut:].copy()
+        audio = audio[cut_point(audio, int(times[-len(word.split())] * RATE)):].copy()
     else:
         audio = speak(word + ".")[0]
     fade = min(len(audio), RATE // 200)
@@ -66,7 +81,7 @@ except FileNotFoundError: cache = {}
 
 def record(path, text, word=False):
     """Make one MP3 (unless it is already up to date) and return each word's start time."""
-    settings = [text, VOICE, "kokoro", SPEED] + (["phrase"] if word else [])
+    settings = [text, VOICE, "kokoro", SPEED] + (["phrase", "cut2"] if word else [])
     if os.path.exists(path) and cache.get(path, {}).get("settings") == settings:
         return cache[path]["times"]
     audio, times = speak_word(text) if word else speak(text)
