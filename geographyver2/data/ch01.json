@@ -68,6 +68,7 @@
   "review": [
     {"id": "ch01-g1", "from": 1, "to": 3,
      "gaps": ["land", "sea", "more", "than", "oceans", "three", "continents", "six"],
+     "keywords": ["earth", "sea", "land", "large", "area", "ocean", "continent"],
      "questions": [
       {"id": "ch01-g1-q1", "q":"What does the Earth have?","ja":"地球には何がありますか？","options":["Land and sea","Only land","Only sea"]},
       {"id": "ch01-g1-q2", "q":"Which is there more of?","ja":"多いのはどちらですか？","options":["Sea","Land","They are the same"]},
@@ -90,6 +91,7 @@
      ]},
     {"id": "ch01-g2", "from": 4, "to": 6,
      "gaps": ["small", "island", "country", "part", "regions", "europe", "plus", "equals"],
+     "keywords": ["island", "country", "part", "region", "group", "plus", "equals", "small"],
      "questions": [
       {"id": "ch01-g2-q1", "q":"What is an island?","ja":"島とは何ですか？","options":["A small area of land","A large area of land","A large area of sea"]},
       {"id": "ch01-g2-q2", "q":"What are Europe and Asia?","ja":"ヨーロッパとアジアは何ですか？","options":["Regions","Oceans","Island countries"]},
@@ -108,6 +110,7 @@
      ]},
     {"id": "ch01-g3", "from": 7, "to": 10,
      "gaps": ["landlocked", "no", "many", "africa", "highest", "lowest", "deep", "smaller", "bigger", "thick", "under"],
+     "keywords": ["landlocked", "highest", "lowest", "top", "bottom", "ice", "thick", "under"],
      "questions": [
       {"id": "ch01-g3-q1", "q":"Which region has many landlocked countries?","ja":"内陸国が多いのはどの州ですか？","options":["Africa","Oceania","Antarctica"]},
       {"id": "ch01-g3-q2", "q":"Why does the Earth look round and smooth?","ja":"なぜ地球は丸くて滑らかに見えるのですか？","options":["Because it is very big","Because it has no mountains","Because it is covered with ice"]},
@@ -184,6 +187,7 @@
     "oceans": "大洋（複数）|大洋|たいよう",
     "are": "～だ、～です|だ|です",
     "large": "広い、大きい|ひろい|おおきい",
+    "area": "範囲、地域|はんい|ちいき",
     "areas": "範囲、地域|はんい|ちいき",
     "three": "3、三つ|みっつ|さん",
     "ocean": "大洋|たいよう",
@@ -212,6 +216,7 @@
     "iceland": "アイスランド",
     "also": "～もまた|もまた|も",
     "regions": "州、地域（複数）|州|しゅう|地域|ちいき",
+    "group": "集まり、集合|あつまり|しゅうごう",
     "groups": "集まり、集合|あつまり|しゅうごう",
     "europe": "ヨーロッパ",
     "asia": "アジア",

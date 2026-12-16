@@ -45,3 +45,9 @@ header .back{background:none;border:0;padding:0 0 8px;color:#fff;position:relati
 .bar{position:absolute;left:12px;right:12px;bottom:10px;height:6px;border-radius:3px;background:#0004;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--sun)}
 .grid button{position:relative}
+.small{color:#4a5d78;margin:0 0 8px}
+.example{font-size:1.15rem;border-left:4px solid var(--sun);padding-left:10px}
+.study .big{margin:10px 0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(94%,520px);background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;z-index:6}
+#toast button{color:var(--ink);margin-left:10px}
+mark{background:var(--sun);border-radius:4px;padding:0 3px;color:var(--ink)}

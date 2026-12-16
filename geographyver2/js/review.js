@@ -22,7 +22,7 @@ function quiz(box,g){
  text.hidden=true;let n=0,score=0,qs=g.quiz,full=true,wrong=[];const q=h("div");box.append(tg,text,h("hr"),q);
  (function next(){
   if(n==qs.length){
-   if(full)record("quiz",score,n);
+   if(full){record("quiz",score,n);addMissed(wrong.map(x=>x.q+" "+x.options[0]),3,groupLines(g))}
    const again=wrong;
    return q.replaceChildren(h("p",{className:"big",textContent:`${n}問中${score}問正解`}),...again.length?[btn("間違えた問題をもう一度",()=>{qs=again;wrong=[];full=false;n=score=0;next()},"main")]:[],btn("全部もう一度",render));
   }
@@ -41,7 +41,7 @@ function match(box,g,only){
   if(s.done)return;
   if(t.textContent==s.ja){s.textContent=s.ja;s.done=true;s.classList.add("ok");t.remove();if(!--left){
    const again=pairs.filter(([ja])=>wrong.has(ja));
-   if(!only)record("match",pairs.length-wrong.size,pairs.length);
+   if(!only){record("match",pairs.length-wrong.size,pairs.length);addMissed(again.map(p=>p[1]),2,groupLines(g))}
    msg.textContent=`全部できました！まちがえずにできた組：${pairs.length-wrong.size} / ${pairs.length}`;
    if(again.length)box.append(btn("間違えた組をもう一度",()=>{box.replaceChildren();match(box,g,again)},"main"));
    box.append(btn("新しい問題",render))}}
@@ -87,6 +87,7 @@ function gapFill(box,g,lines){
  const msg=h("p",{role:"status"}),bank=h("p",{hidden:true});let shown=false;
  bank.textContent=shuffle([...new Set(fields.map(f=>f.answer.toLowerCase()))]).join("  /  ");
  const check=()=>{let n=0;fields.forEach(f=>{const ok=key(f.value)==key(f.answer);n+=ok;f.classList.toggle("ok",ok);f.classList.toggle("bad",!ok)});msg.textContent=`${fields.length}問中${n}問正解`;retry.hidden=n==fields.length;
+  if(!shown)addMissed(fields.filter(f=>f.classList.contains("bad")).map(f=>f.answer),1,lines);
   if(!shown&&fields.every(f=>f.value.trim()))record("gap",n,fields.length)};
  const retry=btn("間違えた所をもう一度",()=>{const bad=fields.filter(f=>f.classList.contains("bad"));bad.forEach(f=>{f.value="";f.classList.remove("bad")});bad[0]?.focus();retry.hidden=true});
  retry.hidden=true;

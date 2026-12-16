@@ -9,17 +9,17 @@ function phraseMap(tokens){
 }
 function lineEl(line){
  const tokens=textOf(line).split(" "),at=phraseMap(tokens);
- const spans=tokens.map((t,i)=>{const go=()=>word(key(t),at[i]);return h("span",{className:at[i]?"w ph":"w",textContent:t,tabIndex:0,onclick:go,onkeydown:e=>{if(e.key=="Enter")go()}})});
+ const spans=tokens.map((t,i)=>{const go=()=>word(key(t),at[i],tokens.join(" "));return h("span",{className:at[i]?"w ph":"w",textContent:t,tabIndex:0,onclick:go,onkeydown:e=>{if(e.key=="Enter")go()}})});
  const el=h("div",{className:"line"},btn("▶",()=>speak(line,spans)),h("div",{},spans.map(s=>[s," "])));
  el.spans=spans;return el;
 }
-function entry(k,d){
- const add=btn(Store.word(k)?"単語帳に追加ずみ":"単語帳に追加",()=>{Store.addWord(k,d);add.textContent="単語帳に追加ずみ"});
+function entry(k,d,line=""){
+ const add=btn(Store.word(k)?"単語帳に追加ずみ":"単語帳に追加",()=>{Store.addWord(k,d,"self",line);add.textContent="単語帳に追加ずみ"});
  return h("div",{},h("div",{className:"big",textContent:k}),h("div",{lang:"ja",textContent:d.split("|")[0]}),add,btn("聞く",()=>speak(k)));
 }
-function word(k,phrase){
+function word(k,phrase,line){
  const d=C.dict[k];if(!d)return;speak(k);
- pop.replaceChildren(...phrase?[entry(phrase,C.phrases[phrase]),h("hr")]:[],entry(k,d),btn("閉じる",()=>pop.hidden=true));
+ pop.replaceChildren(...phrase?[entry(phrase,C.phrases[phrase],line),h("hr")]:[],entry(k,d,line),btn("閉じる",()=>pop.hidden=true));
  pop.hidden=false;
 }
 function read(main,top){
