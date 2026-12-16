@@ -1,0 +1,25 @@
+let CHAPTERS=[],C,ch,part=0,mode="read",grp=0,act="quiz";
+function home(){
+ stop();pop.hidden=true;C=null;
+ app.replaceChildren(h("header",{},h("div",{className:"globe"}),h("h1",{innerHTML:"Junior High<br>Geography"}),h("p",{textContent:"章を選んでください"})),
+ h("main",{},h("div",{className:"row"},btn(`単語帳（今日の復習：${Store.dueCount()}）`,study,"main")),h("div",{className:"grid"},Array.from({length:40},(_,i)=>{const c=CHAPTERS[i],b=btn(i+1,()=>open(i),c?"open":"");b.disabled=!c;b.append(...[progressBar(c)].flat());b.ariaLabel=`第${i+1}章 ${c?c.ja:"準備中"}`;return b}))));
+}
+const getJSON=async f=>{const r=await fetch(f,{cache:"no-cache"});if(!r.ok)throw Error(f+" not found");return r.json()};
+const fail=e=>app.replaceChildren(h("main",{},h("p",{textContent:location.protocol=="file:"?"Open this app from its GitHub Pages address. Chapter files cannot load when index.html is opened directly.":"Could not load the chapter: "+e.message})));
+async function open(i){
+ try{const d=await getJSON(CHAPTERS[i].file);
+  C={id:d.id,dict:d.words,phrases:d.phrases||{},parts:d.parts.map(p=>[p.title,p.lines]),groups:d.review.map(g=>({id:g.id,from:g.from-1,to:g.to-1,quiz:g.questions,vocab:g.matching,gaps:g.gaps}))};
+  ch=i;part=grp=0;mode="read";render()}catch(e){fail(e)}
+}
+const tabs=(names,cur,pick)=>h("nav",{},names.map((n,i)=>btn(n,()=>pick(i),i==cur?"on":"")));
+function render(){
+ stop();pop.hidden=true;
+ const modes=["read","review","words"],top=h("div",{className:"top"},tabs(["読む","復習","単語帳"],modes.indexOf(mode),i=>{mode=modes[i];render()}));
+ const main=h("main",{},top);
+ app.replaceChildren(main);
+ top.firstChild.prepend(btn("← 章を選ぶ",home));
+ if(mode=="read")read(main,top);else if(mode=="words")words(main);else review(main,top);
+ scrollTo(0,0);
+}
+if(synth)synth.onvoiceschanged=()=>{const s=$("select");if(s&&!s.length)render()};
+getJSON("data/chapters.json").then(async c=>{CHAPTERS=c;await Store.init(c);home()}).catch(fail);
