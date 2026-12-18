@@ -2,13 +2,15 @@
 const STOP = new Set("this there have than does also because with from that these those".split(" "));
 const meaning = k => (Store.word(k)?.ja || Store.dictionary()[k] || "").split("|")[0];
 const contentWords = (text, limit) => [...new Set(text.split(/\s+/).map(key).filter(k => k.length >= 4 && !STOP.has(k) && C.dict[k]))].slice(0, limit);
-const lineWith = (k, lines) => lines.map(textOf).find(l => l.split(" ").some(t => key(t) == k || key(t) == k + "s")) || "";
+/* "country" also matches "countries"; a phrase changes in its last word */
+const forms = w => [w, w + "s", w.replace(/y$/, "ies")];
+const lineWith = (k, lines) => lines.map(textOf).find(l => { const t = ` ${l.split(" ").map(key).join(" ")} `, parts = k.split(" "), last = parts.pop(); return forms(last).some(f => t.includes(` ${[...parts, f].join(" ")} `)) }) || "";
 const groupLines = g => C.parts.slice(g.from, g.to + 1).flatMap(p => p[1]);
 
 function notify(text, undo) {
   $("#toast")?.remove();
-  const t = h("div", { id: "toast", lang: "ja", role: "status" }, text, undo ? btn("取り消す", () => { undo(); t.remove() }) : []);
-  document.body.append(t); setTimeout(() => t.remove(), 7000);
+  const t = h("div", { id: "toast", lang: "ja", role: "status", onclick: () => t.remove() }, text, undo ? btn("取り消す", e => { e.stopPropagation(); undo(); t.remove() }) : []);
+  document.body.append(t); setTimeout(() => t.remove(), 5000);
 }
 
 /* Add the content words from missed items to the word list, and tell the student. */

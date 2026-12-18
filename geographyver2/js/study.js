@@ -65,7 +65,7 @@ function card(box, { kind, k, label }) {
 /* the word in its sentence from the reading, with the word highlighted */
 function highlight(sentence, k) {
   const tokens = sentence.split(" "), want = k.split(" ");
-  const at = tokens.findIndex((_, i) => want.every((w, j) => { const t = key(tokens[i + j] || ""); return t == w || t == w + "s" }));
+  const at = tokens.findIndex((_, i) => want.every((w, j) => { const t = key(tokens[i + j] || ""); return j == want.length - 1 ? forms(w).includes(t) : t == w }));
   return tokens.flatMap((t, i) => {
     if (at < 0 || i < at || i >= at + want.length) return [t, " "];
     const [, pre, core, post] = t.match(/^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9%]*)$/);      // keep punctuation outside the highlight
