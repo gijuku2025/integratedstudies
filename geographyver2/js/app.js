@@ -10,12 +10,12 @@ const fail=e=>app.replaceChildren(h("main",{},h("p",{textContent:location.protoc
 async function open(i){
  try{const d=await getJSON(CHAPTERS[i].file);
   C={id:d.id,dict:d.words,phrases:d.phrases||{},parts:d.parts.map(p=>[p.title,p.lines]),groups:d.review.map(g=>({id:g.id,keywords:g.keywords||[],from:g.from-1,to:g.to-1,quiz:g.questions,vocab:g.matching,gaps:g.gaps}))};
-  Store.learnDict(d.words,d.phrases||{});ch=i;part=grp=0;mode="keys";const n=assignChapterWords();render();if(n)notify(`この章の単語${n}語を単語帳に追加しました。`)}catch(e){fail(e)}
+  Store.learnDict(d.words,d.phrases||{});ch=i;part=grp=0;mode="read";const n=assignChapterWords();render();if(n)notify(`この章の単語${n}語を単語帳に追加しました。`)}catch(e){fail(e)}
 }
 const tabs=(names,cur,pick)=>h("nav",{},names.map((n,i)=>btn(n,()=>pick(i),i==cur?"on":"")));
 function render(){
  endSession();stop();pop.hidden=true;
- const modes=["keys","read","review","words"],top=h("div",{className:"top"},tabs(["重要単語","読む","復習","単語帳"],modes.indexOf(mode),i=>{mode=modes[i];render()}));
+ const modes=["read","keys","review","words"],top=h("div",{className:"top"},tabs(["読む","重要単語","復習","単語帳"],modes.indexOf(mode),i=>{mode=modes[i];render()}));
  const main=h("main",{},top);
  app.replaceChildren(main);
  top.firstChild.prepend(btn("← 章を選ぶ",home));
