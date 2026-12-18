@@ -15,7 +15,7 @@ function lineEl(line){
 }
 function entry(k,d,line=""){
  const add=btn(Store.word(k)?"単語帳に追加ずみ":"単語帳に追加",()=>{Store.addWord(k,d,"self",line);add.textContent="単語帳に追加ずみ"});
- return h("div",{},h("div",{className:"big",textContent:k}),h("div",{lang:"ja",textContent:d.split("|")[0]}),add,btn("聞く",()=>speak(k)));
+ return h("div",{},h("div",{className:"big",textContent:k}),h("div",{lang:"ja",className:"jaline",innerHTML:rubyHtml(d)}),add,btn("聞く",()=>speak(k)));
 }
 function word(k,phrase,line){
  const d=C.dict[k];if(!d)return;speak(k);

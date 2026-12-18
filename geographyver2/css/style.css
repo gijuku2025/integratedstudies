@@ -51,3 +51,4 @@ header .back{background:none;border:0;padding:0 0 8px;color:#fff;position:relati
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(94%,520px);background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;z-index:6}
 #toast button{color:var(--ink);margin-left:10px}
 mark{background:var(--sun);border-radius:4px;padding:0 3px;color:var(--ink)}
+rt{font-size:.5em;opacity:.8}.jaline{line-height:2.1;font-size:1.2rem}
