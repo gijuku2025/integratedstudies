@@ -141,19 +141,30 @@ async function session(box, plan, redraw, practice) {
 }
 
 function studyHome(main, redraw) {
-  const plan = Store.plan(), box = h("div", { className: "panel" }), keys = Store.wordKeys();
+  const plan = Store.plan(), n = Store.counts(), added = Store.wordKeys().filter(k => Store.word(k).src != "pack"), box = h("div");
+  const stat = (num, text) => h("div", { className: "stat" }, h("b", { textContent: num }), h("span", { lang: "ja", textContent: text }));
+  const action = (title, sub, fn, cls) => { const b = h("button", { type: "button", className: "action " + cls, onclick: fn }, h("span", { lang: "ja", textContent: title }), h("small", { lang: "ja", textContent: sub })); return b };
+  const seg = (count, color) => h("i", { style: `width:${n.total ? 100 * count / n.total : 0}%;background:${color}` });
+  const dot = (color, text) => h("span", { lang: "ja", style: `--c:${color}`, textContent: text });
+  const todo = plan.reviews.length + plan.learn.length, practice = Store.practiceCards(), begin = fn => () => { [...main.children].forEach(e => { if (e != box) e.remove() }); fn() };
+
+  main.append(h("div", { className: "stats" }, stat(n.dueCards, "今日の復習カード"), stat(n.fresh + n.learning, "まだ学習していない単語"), stat(n.young + n.mature, "学習ずみの単語")),
+    h("div", { className: "panel" }, h("div", { className: "wbar" }, seg(n.mature, "var(--land)"), seg(n.young, "var(--sea)"), seg(n.learning, "#e0a017")),
+      h("div", { className: "legend" }, dot("var(--land)", `習得ずみ ${n.mature}`), dot("var(--sea)", `復習中 ${n.young}`), dot("#e0a017", `学習中 ${n.learning}`), dot("#d5e1f2", `新しい ${n.fresh}`))));
   main.append(box);
-  let list;
-  const todo = plan.reviews.length + plan.learn.length;
-  box.append(h("h2", { lang: "ja", textContent: "今日の学習" }),
-    h("p", { lang: "ja", textContent: `復習カード：${plan.reviews.length}枚　新しい単語：${plan.learn.length}語　連続：${Store.streak()}日（平日）` }));
-  if (plan.dueTotal > plan.reviews.length) box.append(h("p", { lang: "ja", textContent: `のこりの復習${plan.dueTotal - plan.reviews.length}枚は、あとの日にまわします。` }));
-  if (!keys.length) box.append(h("p", { lang: "ja", textContent: "まだ単語がありません。「重要単語」から追加しましょう。" }));
-  else if (todo) box.append(btn("はじめる", () => { list?.remove(); session(box, plan, redraw) }, "main"));
-  else box.append(h("p", { lang: "ja", textContent: Store.dayDone() ? "今日の分は終わりました！" : "今日の分はありません。" }));
-  const practice = Store.practiceCards();
-  if (practice.length) box.append(btn("もっと練習する", () => { list?.remove(); session(box, { reviews: practice, learn: [] }, redraw, true) }));
-  if (keys.length) main.append(list = h("div", { className: "panel" }, ...keys.map(k => h("div", { className: "row" }, Store.word(k).src == "pack" ? [] : btn("削除", () => { Store.removeWord(k); redraw() }), h("b", { textContent: k }), h("span", { lang: "ja", textContent: `${meaning(k)}　（${wordStatus(k)}）` })))));
+  if (!n.total) box.append(h("p", { lang: "ja", textContent: "まだ単語がありません。章を開くと、その章の単語が自動で追加されます。" }));
+  else {
+    box.append(h("h2", { lang: "ja", className: "sec", textContent: "今日の学習" }), h("div", { className: "row" },
+      action("今日の学習をはじめる", todo ? `復習 ${plan.reviews.length}枚 ＋ 新しい単語 ${plan.learn.length}語` : Store.dayDone() ? "今日の分は終わりました！" : "今日の分はありません",
+        begin(() => session(box, plan, redraw)), "main"),
+      action("もっと練習する", "学習ずみの単語を練習（スケジュールには影響しません）", begin(() => session(box, { reviews: practice, learn: [] }, redraw, true)), "")),
+      h("p", { lang: "ja", className: "small", textContent: `連続：${Store.streak()}日（平日）` }));
+    const [startBtn, moreBtn] = box.querySelectorAll(".action");
+    startBtn.disabled = !todo; moreBtn.disabled = !practice.length;
+    if (plan.dueTotal > plan.reviews.length) box.append(h("p", { lang: "ja", className: "small", textContent: `のこりの復習${plan.dueTotal - plan.reviews.length}枚は、あとの日にまわします。` }));
+  }
+  if (added.length) main.append(h("div", { className: "panel" }, h("h2", { lang: "ja", textContent: "自分で追加した単語" }),
+    ...added.map(k => h("div", { className: "row" }, btn("削除", () => { Store.removeWord(k); redraw() }), h("b", { textContent: k }), h("span", { lang: "ja", textContent: `${meaning(k)}　（${wordStatus(k)}）` })))));
 }
 
 function study() {

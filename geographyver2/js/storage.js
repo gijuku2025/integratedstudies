@@ -86,7 +86,17 @@ const Store = (() => {
     relearn(k) { Object.assign(words[k], { state: "learn", stage: 1, relearn: true, lapses: 0 }); saveWords() },
     schedule(k, dir, box) { words[k][dir] = { box, due: startOfDay(INTERVALS[box]) }; saveWords() },
     lapse(k, dir, box) { words[k][dir] = { box, due: 0 }; saveWords(); return ++words[k].lapses },
-    isLearned: k => words[k].state == "review" && words[k].rec.box >= 6 && words[k].prod.box >= 6,
+    isLearned: k => words[k].state == "review" && Math.min(words[k].rec.box, words[k].prod.box) >= 4,      // 16 days or more
+    /* for the study screen: due cards, and how many words are in each stage */
+    counts() {
+      const r = { total: 0, fresh: 0, learning: 0, young: 0, mature: 0, dueCards: 0 };
+      for (const k of keys()) {
+        const w = words[k]; r.total++;
+        if (w.state == "learn") r[w.introduced ? "learning" : "fresh"]++;
+        else { r[Store.isLearned(k) ? "mature" : "young"]++; r.dueCards += ["rec", "prod"].filter(d => w[d].due <= Date.now()).length }
+      }
+      return r;
+    },
 
     /* today's plan: up to 10 due review cards, and the words to learn (new ones are limited to 5 a day) */
     plan() {

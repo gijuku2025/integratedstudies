@@ -15,11 +15,11 @@ async function open(i){
 const tabs=(names,cur,pick)=>h("nav",{},names.map((n,i)=>btn(n,()=>pick(i),i==cur?"on":"")));
 function render(){
  endSession();stop();pop.hidden=true;
- const modes=["read","keys","review","words"],top=h("div",{className:"top"},tabs(["読む","重要単語","復習","単語帳"],modes.indexOf(mode),i=>{mode=modes[i];render()}));
+ const modes=["read","review","words"],top=h("div",{className:"top"},tabs(["読む","復習","単語帳"],modes.indexOf(mode),i=>{mode=modes[i];render()}));
  const main=h("main",{},top);
  app.replaceChildren(main);
  top.firstChild.prepend(btn("← 章を選ぶ",home));
- if(mode=="keys")keysView(main);else if(mode=="read")read(main,top);else if(mode=="words")studyHome(main,render);else review(main,top);
+ if(mode=="read")read(main,top);else if(mode=="words")studyHome(main,render);else review(main,top);
  scrollTo(0,0);
 }
 if(synth)synth.onvoiceschanged=()=>{const s=$("select");if(s&&!s.length)render()};

@@ -28,14 +28,6 @@ function assignChapterWords() {
   return added;
 }
 
-function keysView(main) {
-  main.append(h("p", { lang: "ja", textContent: "この章の重要単語です。「単語帳」で毎日少しずつ学習します。" }));
-  C.groups.forEach(g => {
-    main.append(h("div", { className: "panel" }, h("h2", { textContent: `${ch + 1}-${g.from + 1} 〜 ${ch + 1}-${g.to + 1}` }),
-      ...(g.keywords || []).map(k => h("div", { className: "line" }, btn("▶", () => speak(k)), h("b", { textContent: k }), h("span", { lang: "ja", textContent: meaning(k) }), h("small", { lang: "ja", textContent: wordStatus(k) })))));
-  });
-}
-
 /* Furigana for a dictionary entry such as "広い、大きい|ひろい|おおきい": the kana alternatives are the readings. */
 const isKanji = c => /[\u4E00-\u9FFF\u3005]/.test(c);
 const hira = s => s.replace(/[\u30A1-\u30F6]/g, c => String.fromCharCode(c.charCodeAt(0) - 96));
