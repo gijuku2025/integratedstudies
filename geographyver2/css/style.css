@@ -46,9 +46,13 @@ header .back{background:none;border:0;padding:0 0 8px;color:#fff;position:relati
 .bar i{display:block;height:100%;background:var(--sun)}
 .grid button{position:relative}
 .small{color:#4a5d78;margin:0 0 8px}
-.example{font-size:1.15rem;border-left:4px solid var(--sun);padding-left:10px}
 .study .big{margin:10px 0}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(94%,520px);background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;z-index:6}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:12px;width:min(94%,520px);background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;z-index:6}
 #toast button{color:var(--ink);margin-left:10px}
 mark{background:var(--sun);border-radius:4px;padding:0 3px;color:var(--ink)}
+.cen{text-align:center}.cen input{text-align:center}.cen .row{justify-content:center}.cen .passage{margin:0 auto}
+.jbig{font-size:clamp(2.4rem,10vw,3.6rem);line-height:1.6;font-weight:500}
+.cen .opt{text-align:center;font-size:1.4rem}
+.study .big{line-height:1.7}
 rt{font-size:.5em;opacity:.8}.jaline{line-height:2.1;font-size:1.2rem}
+.study>button:not(.opt){margin:8px 0 18px}

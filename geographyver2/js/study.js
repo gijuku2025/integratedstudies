@@ -31,13 +31,13 @@ function card(box, { kind, k, label }) {
   return new Promise(resolve => {
     const w = Store.word(k), ja = meaning(k), el = h("div", { className: "study" });
     el.dataset.word = k; el.dataset.kind = kind;
-    box.replaceChildren(h("p", { className: "small", lang: "ja", textContent: label }), el);
+    box.replaceChildren(h("p", { className: "small", lang: "ja", textContent: `${label} · ${choice ? "えらぶ" : "入力"}` }), el);
     const listen = btn("🔊 聞く", () => speak(k)), next = res => el.append(btn("次へ", () => resolve(res), "main"));
-    const prompt = (text, lang) => h("div", { className: "big", lang, textContent: text });
+    const prompt = (text, lang, size = "big") => h("div", { className: size, lang, textContent: text });
 
     if (choice) {
       const toJa = kind == "choose-ja", answer = toJa ? ja : k, options = shuffle([answer, ...wrongChoices(k, toJa ? "ja" : "en")]);
-      el.append(prompt(toJa ? k : ja, toJa ? "en" : "ja"), toJa ? listen : []);
+      el.append(toJa ? prompt(k, "en", "jbig") : prompt(ja, "ja"), toJa ? listen : []);
       options.forEach(o => el.append(btn(o, () => {
         if (el.locked) return; el.locked = true;
         const buttons = [...el.querySelectorAll(".opt")];
@@ -52,7 +52,7 @@ function card(box, { kind, k, label }) {
       const check = () => {
         if (result || !inp.value.trim()) return;
         result = gradeTyped(inp.value, k);
-        el.append(h("p", { lang: "ja", className: result == "wrong" ? "bad" : "ok", textContent: result == "ok" ? "正解！" : result == "close" ? `おしい！ 正しいつづり：${k}` : `答え：${k}` }));
+        el.append(h("p", { lang: "ja", className: (result == "wrong" ? "bad" : "ok") + " big", textContent: `${result == "ok" ? "✓" : result == "close" ? "おしい！ 正しいつづり：" : "✗ 答え："} ${k} = ${ja}` }));
         next(result); speak(k);
       };
       inp.onkeydown = e => { if (e.key == "Enter" && !e.isComposing) { e.preventDefault(); result ? resolve(result) : check() } };
@@ -78,8 +78,8 @@ function meet(box, k, i, n) {
   return new Promise(resolve => {
     const w = Store.word(k), el = h("div", { className: "study" });
     el.dataset.word = k; el.dataset.kind = "intro";
-    el.append(h("div", { className: "big", lang: "en", textContent: k }), h("div", { className: "big", lang: "ja", textContent: meaning(k) }),
-      ...w.example ? [h("p", { className: "small", lang: "ja", textContent: "リーディングより：" }), h("p", { className: "example", lang: "en" }, ...highlight(w.example, k)), btn("▶ 文を聞く", () => speak(w.example))] : [],
+    el.append(h("div", { className: "jbig", lang: "en", textContent: k }), h("div", { className: "big", lang: "ja", textContent: meaning(k) }),
+      ...w.example ? [h("p", { className: "small", lang: "ja", textContent: "リーディングより：" }), h("p", { className: "passage", lang: "en" }, ...highlight(w.example, k)), btn("▶ 文を聞く", () => speak(w.example))] : [],
       h("p", { lang: "ja", textContent: "声に出して言ってみましょう。" }),
       h("div", { className: "row" }, btn("🔊 聞く", () => speak(k)), btn(i < n - 1 ? "次の単語へ" : "練習をはじめる", () => resolve(), "main")));
     box.replaceChildren(h("p", { className: "small", lang: "ja", textContent: `新しい単語 ${i + 1} / ${n}` }), el);
@@ -126,6 +126,7 @@ function afterReview(c, res, queue, practice) {
 }
 
 async function session(box, plan, redraw, practice) {
+  box.className = "panel cen";
   const mine = ++sessionRun, alive = () => mine == sessionRun, queue = plan.reviews.map(c => ({ ...c, first: true }));
   while (queue.length) {
     const c = queue.shift();
