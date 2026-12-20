@@ -66,3 +66,4 @@ rt{font-size:.5em;opacity:.8}.jaline{line-height:2.1;font-size:1.2rem}
 .action small{font-size:.8rem;opacity:.85}
 .action:disabled{opacity:.45;cursor:not-allowed}
 .sec{margin:24px 0 12px}
+.grid .locked:disabled{opacity:.8;background:#dfe8f5;color:#6b7f9c}.lock{position:absolute;top:8px;right:10px;font-size:1rem}
