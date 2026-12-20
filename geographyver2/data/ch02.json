@@ -11,18 +11,18 @@
     {"id": "ch02-p2", "title": "Large Populations", "lines": [
       "Some countries have very large populations (numbers of people).",
       "Japan has a large population.",
-      "About 126 million (126,000,000) people.",
+      "About 126 million people.",
       "This is number 11 in the world."
     ]},
     {"id": "ch02-p3", "title": "China and India", "lines": [
       "But 2 countries have more than 11 times as many people as Japan.",
-      "About 1 billion 440 million (1,440,000,000) in China",
-      "and about 1 billion 380 million (1,380,000,000) in India.",
+      "About 1 billion 440 million in China",
+      "and about 1 billion 380 million in India.",
       "China is number 1 in the world and India is number 2."
     ]},
     {"id": "ch02-p4", "title": "The United States", "lines": [
       "The United States also has a large population.",
-      "About 331 million (331,000,000) people.",
+      "About 331 million people.",
       "This is number 3 in the world.",
       "There are 14 countries with populations of over 100 million people."
     ]},
@@ -232,14 +232,11 @@
   "words": {
     "1": "1",
     "1,000": "1000",
-    "1,380,000,000": "1380000000",
-    "1,440,000,000": "1440000000",
     "10,000": "10000",
     "100": "100",
     "11": "11",
     "12,000": "12000",
     "126": "126",
-    "126,000,000": "126000000",
     "14": "14",
     "190": "190",
     "2": "2",
@@ -247,7 +244,6 @@
     "26": "26",
     "3": "3",
     "331": "331",
-    "331,000,000": "331000000",
     "333/km": "1km²あたり333",
     "34,000": "34000",
     "380": "380",
