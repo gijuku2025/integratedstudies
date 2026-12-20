@@ -13,13 +13,12 @@ function lineEl(line){
  const el=h("div",{className:"line"},btn("▶",()=>speak(line,spans)),h("div",{},spans.map(s=>[s," "])));
  el.spans=spans;return el;
 }
-function entry(k,d,line=""){
- const add=btn(Store.word(k)?"単語帳に追加ずみ":"単語帳に追加",()=>{Store.addWord(k,d,"self",line);add.textContent="単語帳に追加ずみ"});
- return h("div",{},h("div",{className:"big",textContent:k}),h("div",{lang:"ja",className:"jaline",innerHTML:rubyHtml(d)}),add,btn("聞く",()=>speak(k)));
+function entry(k,d){
+ return h("div",{},h("div",{className:"big",textContent:k}),h("div",{lang:"ja",className:"jaline",innerHTML:rubyHtml(d)}),btn("聞く",()=>speak(k)));
 }
 function word(k,phrase,line){
  const d=C.dict[k];if(!d)return;speak(k);
- pop.replaceChildren(...phrase?[entry(phrase,C.phrases[phrase],line),h("hr")]:[],entry(k,d,line),btn("閉じる",()=>pop.hidden=true));
+ pop.replaceChildren(...phrase?[entry(phrase,C.phrases[phrase]),h("hr")]:[],entry(k,d),btn("閉じる",()=>pop.hidden=true));
  pop.hidden=false;
 }
 function read(main,top){
@@ -30,6 +29,6 @@ function read(main,top){
  sel.value=voice()?.name;sel.hidden=!!A.lines[textOf(lines[0])];
  const slow=btn("ゆっくり",()=>{Store.set("rate",Store.rate<.8?.85:.65);slow.className=Store.rate<.8?"on":""},Store.rate<.8?"on":"");
  main.append(h("div",{className:"panel"},h("h2",{textContent:title}),els,h("div",{className:"row"},btn("全部聞く",()=>all(0),"main"),btn("止める",stop),slow,sel)),
- h("p",{lang:"ja",textContent:"単語をタップすると意味が見られます。点線の単語は、まとまりの意味も見られます。"}));
+ h("p",{lang:"ja",textContent:"単語をタップすると意味が見られます。"}));
  if(part<C.parts.length-1)main.append(btn("次のパートへ",()=>{part++;render()},"main"));
 }

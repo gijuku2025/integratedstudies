@@ -163,7 +163,7 @@ function studyHome(main, redraw) {
     startBtn.disabled = !todo; moreBtn.disabled = !practice.length;
     if (plan.dueTotal > plan.reviews.length) box.append(h("p", { lang: "ja", className: "small", textContent: `のこりの復習${plan.dueTotal - plan.reviews.length}枚は、あとの日にまわします。` }));
   }
-  if (added.length) main.append(h("div", { className: "panel" }, h("h2", { lang: "ja", textContent: "自分で追加した単語" }),
+  if (added.length) main.append(h("div", { className: "panel" }, h("h2", { lang: "ja", textContent: "苦手な単語（まちがえた単語は自動で追加されます）" }),
     ...added.map(k => h("div", { className: "row" }, btn("削除", () => { Store.removeWord(k); redraw() }), h("b", { textContent: k }), h("span", { lang: "ja", textContent: `${meaning(k)}　（${wordStatus(k)}）` })))));
 }
 

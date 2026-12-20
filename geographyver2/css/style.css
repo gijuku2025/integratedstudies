@@ -40,7 +40,6 @@ input{font:inherit;font-size:1.3rem;width:100%;padding:10px;border:2px solid var
 .passage{font-size:1.25rem;line-height:1.9;max-width:36em}
 input.gap{font-size:1.1rem;padding:2px 6px;max-width:100%}.w.lit input{border-color:var(--ink);box-shadow:0 0 0 4px var(--sun)}
 header .back{background:none;border:0;padding:0 0 8px;color:#fff;position:relative;z-index:1;display:block}
-.ph{text-decoration:underline dotted var(--sea) 2px;text-underline-offset:6px}
 #pop{max-height:80vh;overflow:auto}
 .bar{position:absolute;left:12px;right:12px;bottom:10px;height:6px;border-radius:3px;background:#0004;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--sun)}
