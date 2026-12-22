@@ -11,20 +11,20 @@
     {"id": "ch02-p2", "title": "Large Populations", "lines": [
       "Some countries have very large populations (numbers of people).",
       "Japan has a large population.",
-      "About 126 million people.",
-      "This is number 11 in the world."
+      "About 123 million people.",
+      "This is number 12 in the world."
     ]},
-    {"id": "ch02-p3", "title": "China and India", "lines": [
+    {"id": "ch02-p3", "title": "India and China", "lines": [
       "But 2 countries have more than 11 times as many people as Japan.",
-      "About 1 billion 440 million in China",
-      "and about 1 billion 380 million in India.",
-      "China is number 1 in the world and India is number 2."
+      "About 1 billion 460 million in India",
+      "and about 1 billion 420 million in China.",
+      "India is number 1 in the world and China is number 2."
     ]},
     {"id": "ch02-p4", "title": "The United States", "lines": [
       "The United States also has a large population.",
-      "About 331 million people.",
+      "About 347 million people.",
       "This is number 3 in the world.",
-      "There are 14 countries with populations of over 100 million people."
+      "There are 16 countries with populations of over 100 million people."
     ]},
     {"id": "ch02-p5", "title": "Small Countries", "lines": [
       "Some countries have very small land areas.",
@@ -42,7 +42,7 @@
       "These countries have high population densities."
     ]},
     {"id": "ch02-p7", "title": "Population Density", "lines": [
-      "Population density is population / land area.",
+      "Population density is population divided by land area.",
       "Many large countries have low population densities.",
       "These 3 countries don't have much rain.",
       "Japan's population density is 333/km².",
@@ -89,8 +89,8 @@
       {"id": "ch02-g1-q1", "q": "Which countries have large land areas?", "ja": "広い面積をもつ国はどこですか？", "options": ["Russia, Canada and China", "Vatican City, Monaco and Nauru", "Japan, India and the United States"]},
       {"id": "ch02-g1-q2", "q": "How many times larger than Japan is Russia?", "ja": "ロシアは日本の何倍の大きさですか？", "options": ["More than 45 times", "More than 26 times", "More than 25 times"]},
       {"id": "ch02-g1-q3", "q": "Does Japan have a large land area or a large population?", "ja": "日本は広い面積と多い人口のどちらをもっていますか？", "options": ["A large population", "A large land area", "Both a large land area and a large population"]},
-      {"id": "ch02-g1-q4", "q": "About how many people live in Japan?", "ja": "日本の人口はおよそ何人ですか？", "options": ["About 126 million", "About 1 billion", "About 190 million"]},
-      {"id": "ch02-g1-q5", "q": "What number is Japan in the world for population?", "ja": "日本の人口は世界で何番目ですか？", "options": ["Number 11", "Number 1", "Number 25"]}
+      {"id": "ch02-g1-q4", "q": "About how many people live in Japan?", "ja": "日本の人口はおよそ何人ですか？", "options": ["About 123 million", "About 1 billion", "About 190 million"]},
+      {"id": "ch02-g1-q5", "q": "What number is Japan in the world for population?", "ja": "日本の人口は世界で何番目ですか？", "options": ["Number 12", "Number 1", "Number 25"]}
      ],
      "matching": [
       ["～がある", "there are"],
@@ -101,7 +101,7 @@
       ["45倍以上", "more than 45 times"],
       ["～の45倍の大きさ", "45 times as large as"],
       ["とても大きい人口", "very large populations"],
-      ["これは11番目だ", "this is number 11"]
+      ["これは12番目だ", "this is number 12"]
      ]},
     {"id": "ch02-g2", "from": 3, "to": 4,
      "gaps": ["billion", "million", "times", "number", "population", "countries", "world", "over"],
@@ -109,14 +109,14 @@
      "questions": [
       {"id": "ch02-g2-q1", "q": "Which countries have large populations?", "ja": "人口が多い国はどこですか？", "options": ["China, India and the United States", "Russia, Canada and China", "Vatican City, Nauru and Tuvalu"]},
       {"id": "ch02-g2-q2", "q": "Does the United States have the biggest population in the world?", "ja": "アメリカは世界で一番人口が多いですか？", "options": ["No, it is number 3", "Yes, it is number 1", "No, it is number 2"]},
-      {"id": "ch02-g2-q3", "q": "How many countries have more than 100 million people?", "ja": "1億人以上の国はいくつありますか？", "options": ["14", "2", "3"]},
-      {"id": "ch02-g2-q4", "q": "Which country is number 2 in the world for population?", "ja": "人口が世界で2番目に多い国はどこですか？", "options": ["India", "China", "The United States"]},
+      {"id": "ch02-g2-q3", "q": "How many countries have more than 100 million people?", "ja": "1億人以上の国はいくつありますか？", "options": ["16", "14", "3"]},
+      {"id": "ch02-g2-q4", "q": "Which country is number 2 in the world for population?", "ja": "人口が世界で2番目に多い国はどこですか？", "options": ["China", "India", "The United States"]},
       {"id": "ch02-g2-q5", "q": "China and India have more than how many times as many people as Japan?", "ja": "中国とインドの人口は、日本の何倍以上ですか？", "options": ["More than 11 times", "More than 45 times", "More than 100 times"]}
      ],
      "matching": [
       ["人の数が～の11倍の多さ", "11 times as many people as"],
-      ["約14億4千万", "about 1 billion 440 million"],
-      ["中国では", "in China"],
+      ["約14億6千万", "about 1 billion 460 million"],
+      ["インドでは", "in India"],
       ["～も人口がとても多い", "also has a large population"],
       ["～の人口がある国", "countries with populations of"],
       ["1億人以上の人", "over 100 million people"]
@@ -141,7 +141,7 @@
       ["これらの国にはある", "these countries have"],
       ["高い人口密度", "high population densities"],
       ["人口密度は～だ", "population density is"],
-      ["人口÷面積", "population / land area"],
+      ["人口÷面積", "population divided by land area"],
       ["多くの大きな国にはある", "many large countries have"],
       ["低い人口密度", "low population densities"],
       ["これらの3つの国は", "these 3 countries"],
@@ -194,6 +194,7 @@
   ],
   "phrases": {
     "more than": "～より多い、～以上の|よりおおい|いじょうの",
+    "divided by": "～で割る|でわる",
     "times as large as": "～倍の大きさ|ばいのおおきさ",
     "times the size of": "～倍の大きさ|ばいのおおきさ",
     "land area": "面積|めんせき",
@@ -235,21 +236,22 @@
     "10,000": "10000",
     "100": "100",
     "11": "11",
+    "12": "12",
     "12,000": "12000",
-    "126": "126",
-    "14": "14",
+    "123": "123",
+    "16": "16",
     "190": "190",
     "2": "2",
     "25": "25",
     "26": "26",
     "3": "3",
-    "331": "331",
     "333/km": "1km²あたり333",
     "34,000": "34000",
-    "380": "380",
+    "347": "347",
     "4": "4",
-    "440": "440",
+    "420": "420",
     "45": "45",
+    "460": "460",
     "a": "一つの|ひとつの",
     "about": "約、～について|やく",
     "africa": "アフリカ",
@@ -269,6 +271,7 @@
     "border": "国境|こっきょう",
     "borders": "国境（複数）|こっきょう",
     "but": "しかし|でも",
+    "by": "～によって、～で",
     "can": "～できる",
     "canada": "カナダ",
     "chile's": "チリの",
@@ -288,6 +291,7 @@
     "densities": "密度（複数）|みつど",
     "density": "密度|みつど",
     "divide": "分ける|わける",
+    "divided": "割られた|わられた",
     "don't": "～ない",
     "ecuador's": "エクアドルの",
     "empire": "帝国|ていこく",

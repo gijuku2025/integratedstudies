@@ -1,4 +1,0 @@
-[
-  {"id": "ch01", "title": "The Earth", "ja": "地球", "file": "data/ch01.json", "shared": true, "groups": ["ch01-g1", "ch01-g2", "ch01-g3"]},
-  {"id": "ch02", "title": "Countries", "ja": "国", "file": "data/ch02.json", "shared": true, "groups": ["ch02-g1", "ch02-g2", "ch02-g3", "ch02-g4", "ch02-g5"]}
-]

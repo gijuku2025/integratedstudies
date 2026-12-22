@@ -1,0 +1,11 @@
+[
+  {
+    "id": "geography",
+    "title": [
+      "Junior High",
+      "Geography"
+    ],
+    "ja": "中学地理",
+    "chapters": "data/geography/chapters.json"
+  }
+]

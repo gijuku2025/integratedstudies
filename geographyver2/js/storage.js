@@ -28,7 +28,7 @@ const Store = (() => {
     for (const key of Object.keys(progress)) {
       const old = key.match(/^(\d+):(\d+):(\w+)$/);
       if (old) {
-        const group = chapters[+old[1]]?.groups?.[+old[2]];
+        const group = chapters[+old[1]]?.sections?.[+old[2]]?.id;
         if (group) {
           let entry = progress[key];
           if (entry.done) entry = { ...entry, done: entry.done.map(sid) };
@@ -36,6 +36,12 @@ const Store = (() => {
         }
       } else if (!/^\d+:n$/.test(key)) continue;
       delete progress[key]; changed = true;
+    }
+    /* scores from before attempts were counted: keep the best score; sentence-by-sentence word order progress cannot be converted */
+    for (const key of Object.keys(progress)) {
+      const e = progress[key];
+      if (e.done) { delete progress[key]; changed = true }
+      else if (e.attempts === undefined) { Object.assign(e, { attempts: 1, last: e.best, lastTotal: e.total, lastAt: 0, mastered: passed(e.best, e.total) }); changed = true }
     }
     if (changed) backend.save("geoProg", progress);
     /* Study lists from the first version: words never reviewed become new words. */
