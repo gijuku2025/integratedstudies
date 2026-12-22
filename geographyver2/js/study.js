@@ -137,9 +137,10 @@ async function session(box, plan, redraw, practice) {
   await learn(box, plan.learn, alive);
   if (!alive()) return;
   if (!practice) Store.markDay();
-  box.replaceChildren(h("p", { className: "big", lang: "ja", textContent: "今日の学習はおわり！" }), h("p", { lang: "ja", textContent: `連続：${Store.streak()}日（平日）` }), btn("もどる", redraw, "main"));
+  box.replaceChildren(h("p", { className: "big", lang: "ja", textContent: "今日の学習はおわり！" }), h("p", { lang: "ja", textContent: `連続：${Store.streak()}日（平日）　今日の学習時間：${studyTime()}` }), btn("もどる", redraw, "main"));
 }
 
+const studyTime = () => { const s = Store.todaySeconds(); return s < 60 ? "1分未満" : `${Math.floor(s / 60)}分` };
 function studyHome(main, redraw) {
   const plan = Store.plan(), n = Store.counts(), added = Store.wordKeys().filter(k => Store.word(k).src != "pack"), box = h("div");
   const stat = (num, text) => h("div", { className: "stat" }, h("b", { textContent: num }), h("span", { lang: "ja", textContent: text }));
@@ -158,7 +159,7 @@ function studyHome(main, redraw) {
       action("今日の学習をはじめる", todo ? `復習 ${plan.reviews.length}枚 ＋ 新しい単語 ${plan.learn.length}語` : Store.dayDone() ? "今日の分は終わりました！" : "今日の分はありません",
         begin(() => session(box, plan, redraw)), "main"),
       action("もっと練習する", "学習ずみの単語を練習（スケジュールには影響しません）", begin(() => session(box, { reviews: practice, learn: [] }, redraw, true)), "")),
-      h("p", { lang: "ja", className: "small", textContent: `連続：${Store.streak()}日（平日）` }));
+      h("p", { lang: "ja", className: "small", textContent: `連続：${Store.streak()}日（平日）　今日の学習時間：${studyTime()}` }));
     const [startBtn, moreBtn] = box.querySelectorAll(".action");
     startBtn.disabled = !todo; moreBtn.disabled = !practice.length;
     if (plan.dueTotal > plan.reviews.length) box.append(h("p", { lang: "ja", className: "small", textContent: `のこりの復習${plan.dueTotal - plan.reviews.length}枚は、あとの日にまわします。` }));
@@ -168,7 +169,7 @@ function studyHome(main, redraw) {
 }
 
 function study() {
-  endSession(); stop(); pop.hidden = true; C = null;
+  endSession(); stop(); pop.hidden = true; C = null; Timer.set("words");
   const main = h("main", {}, h("nav", {}, btn("← 章を選ぶ", home)));
   app.replaceChildren(main); studyHome(main, study);
 }

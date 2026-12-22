@@ -8,12 +8,15 @@ const backend = {
 /* A short, stable id for a sentence: the same text always gives the same id. */
 const sid = text => { let x = 5381; for (const c of text) x = (x * 33 ^ c.charCodeAt(0)) >>> 0; return "s" + x.toString(36) };
 
+/* 80% of a round, as a whole number of answers: 5 -> 4, 6 -> 5, 14 -> 12 */
+const need = total => Math.ceil(total * 4 / 5);
+const passed = (score, total) => total > 0 && score >= need(total);
 const INTERVALS = [1, 2, 4, 8, 16, 30, 60];   // days until the next review, by level (level 6 = learned)
 const NEW_PER_DAY = 5, REVIEWS_PER_DAY = 10;
 const dayKey = (d = new Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 const Store = (() => {
-  let settings = { rate: .85, voice: "" }, words = {}, progress = {}, answers = {}, dict = {}, days = {}, log = [];
+  let settings = { rate: .85, voice: "" }, words = {}, progress = {}, answers = {}, dict = {}, days = {}, log = [], events = [], daily = {};
   const startOfDay = offset => { const d = new Date; d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + offset); return d.getTime() };
   const saveWords = () => backend.save("geoWords", words);
   const fresh = (ja, src, example) => ({ ja, src, example, added: Date.now(), state: "learn", stage: 1, introduced: null, relearn: false, lapses: 0,
@@ -59,6 +62,8 @@ const Store = (() => {
       dict = await backend.load("geoDict", {});
       days = await backend.load("geoDays", {});
       log = await backend.load("geoLog", []);
+      events = await backend.load("geoEvents", []);
+      daily = await backend.load("geoDaily", {});
       migrate(chapters);
     },
     /* settings */
@@ -121,21 +126,26 @@ const Store = (() => {
       return n;
     },
     /* every answer on a study card, for the teacher dashboard later */
-    logReview(word, kind, result) { log.push({ t: Date.now(), word, kind, result }); if (log.length > 3000) log.shift(); backend.save("geoLog", log) },
+    logReview(word, kind, result) { log.push({ t: Date.now(), word, kind, result }); if (log.length > 3000) log.shift(); backend.save("geoLog", log); Store.countAnswers() },
 
     /* scores, keyed by review group id and activity */
     progress: (group, act) => progress[`${group}:${act}`],
-    record(group, act, score, total) {
-      const key = `${group}:${act}`;
-      if (!progress[key] || score >= progress[key].best) progress[key] = { best: score, total };
-      backend.save("geoProg", progress);
+    mastered: (group, act) => !!progress[`${group}:${act}`]?.mastered,
+    /* one finished round: keeps the best and latest score, how many tries, and whether it has ever reached 80% */
+    attempt(group, act, score, total) {
+      const e = progress[`${group}:${act}`] ??= { best: 0, total, attempts: 0, mastered: false };
+      e.attempts++; e.last = score; e.lastTotal = total; e.lastAt = Date.now();
+      if (e.attempts == 1 || score / total >= e.best / e.total) { e.best = score; e.total = total }
+      if (passed(score, total) && !e.mastered) { e.mastered = true; e.masteredAt = Date.now() }
+      events.push({ t: Date.now(), type: "attempt", group, act, score, total }); if (events.length > 3000) events.shift();
+      backend.save("geoProg", progress); backend.save("geoEvents", events);
+      return e;
     },
-    doneSet: (group, act) => new Set(progress[`${group}:${act}`]?.done),
-    markDone(group, act, sentence, total) {
-      const key = `${group}:${act}`, done = new Set(progress[key]?.done).add(sentence);
-      progress[key] = { done: [...done], total };
-      backend.save("geoProg", progress);
-    },
+    /* study time (seconds a student was really active) and answers given, for each day */
+    addTime(kind, seconds) { const d = daily[dayKey()] ??= { seconds: {}, answers: 0 }; d.seconds[kind] = (d.seconds[kind] || 0) + seconds; backend.save("geoDaily", daily) },
+    countAnswers(n = 1) { const d = daily[dayKey()] ??= { seconds: {}, answers: 0 }; d.answers += n; backend.save("geoDaily", daily) },
+    dayStats: (date = dayKey()) => daily[date] || { seconds: {}, answers: 0 },
+    todaySeconds: () => Object.values((daily[dayKey()] || { seconds: {} }).seconds).reduce((a, b) => a + b, 0),
     /* right and wrong counts for each question */
     answer(question, correct) {
       const a = answers[question] ??= { right: 0, wrong: 0 };
